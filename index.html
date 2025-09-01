@@ -1,0 +1,476 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lord's Grace</title>
+
+  <!-- Try to use Vessalona if available locally; fallback to elegant Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --light-green: #dff6e0;
+      --green: #6fbf73;
+      --dark-green: #2f7a3e;
+      --beige: #f5efe6;
+      --white: #ffffff;
+      --accent: #9acb98;
+      --maxWidth: 1100px;
+    }
+
+    /* Use Vessalona if user later provides a font file named 'Vessalona' locally */
+    @font-face{
+      font-family: 'Vessalona';
+      src: local('Vessalona'), local('Vessalona-Regular');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html,body{
+      margin:0;
+      padding:0;
+      background: linear-gradient(180deg, var(--light-green), var(--beige));
+      color:#222;
+      font-family: "Vessalona", "Playfair Display", Georgia, serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Layout and container */
+    .container{
+      max-width: var(--maxWidth);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    /* Header / Nav */
+    header{
+      background: linear-gradient(90deg, rgba(111,191,115,0.95), rgba(47,122,62,0.95));
+      color: var(--white);
+      padding: 18px 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      max-width: var(--maxWidth);
+      margin:0 auto;
+      padding: 0 18px;
+    }
+    .brand{
+      font-size: 22px;
+      font-weight:700;
+      letter-spacing: 0.6px;
+    }
+    nav a{
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight:600;
+    }
+    .cta{
+      background: rgba(255,255,255,0.12);
+      padding:8px 12px;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      padding: 42px 18px;
+      text-align:left;
+    }
+    .hero-left{
+      flex:1;
+    }
+    .hero h1{
+      margin:0 0 10px 0;
+      font-size: 44px;
+      color: var(--dark-green);
+    }
+    .hero p{
+      margin:0 0 18px 0;
+      font-size: 18px;
+      color: #2a2a2a;
+      line-height:1.5;
+      max-width:760px;
+    }
+    .hero .btn{
+      padding:12px 18px;
+      background: var(--dark-green);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .hero-right{
+      width:360px;
+      max-width:40%;
+      border-radius: 12px;
+      overflow:hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      background: var(--white);
+    }
+    .hero-right img{
+      width:100%;
+      display:block;
+    }
+
+    /* Sections */
+    section{
+      padding: 32px 18px;
+    }
+    .section-title{
+      text-align:center;
+      margin-bottom:18px;
+      font-size:20px;
+      color: var(--dark-green);
+      font-weight:700;
+    }
+
+    /* About quotes */
+    .quotes{
+      max-width:900px;
+      margin: 0 auto;
+      display:grid;
+      gap:12px;
+    }
+    .quote{
+      background: rgba(255,255,255,0.85);
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      font-size:18px;
+      color: #333;
+    }
+    .quote small{
+      display:block;
+      margin-top:8px;
+      color:#666;
+      font-size:14px;
+    }
+
+    /* Gallery grid */
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+      gap:12px;
+      max-width: var(--maxWidth);
+      margin:0 auto;
+    }
+    .gallery-grid img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:10px;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .gallery-grid img:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.12);
+    }
+
+    /* Slider */
+    .slider{
+      max-width: var(--maxWidth);
+      margin: 20px auto;
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+    }
+    .slides{
+      display:flex;
+      transition: transform .45s ease;
+      will-change: transform;
+    }
+    .slide{
+      min-width:100%;
+      user-select:none;
+    }
+    .slide img{ width:100%; height:480px; object-fit:cover; display:block; }
+
+    .slider .nav-btn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background: rgba(255,255,255,0.9);
+      border:none;
+      padding:10px;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .slider .prev{ left:14px; }
+    .slider .next{ right:14px; }
+
+    /* Contact */
+    .contact-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      max-width: var(--maxWidth);
+      margin:0 auto;
+      gap:18px;
+    }
+    .contact-left{
+      flex:1;
+    }
+    .insta{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      background: linear-gradient(90deg,#ff7a5a,#ffb26b);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    footer{
+      background: var(--beige);
+      padding:18px;
+      text-align:center;
+      color:#333;
+      margin-top:28px;
+      font-size:14px;
+    }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{ flex-direction:column; text-align:center; }
+      .hero-right{ max-width:90%; width:100%; }
+      .hero h1{ font-size:34px; }
+      .slide img{ height:320px; }
+    }
+
+    /* Simple modal for large image view */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,0.7);
+      z-index:50;
+      padding:18px;
+    }
+    .modal img{
+      max-width:95%;
+      max-height:90%;
+      border-radius:10px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.6);
+    }
+    .close-modal{
+      position:absolute;
+      top:18px;
+      right:18px;
+      background: rgba(255,255,255,0.9);
+      border:none;
+      padding:8px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">🌸 Lord's Grace</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#gallery">Visit Gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <div class="hero-left">
+        <h1>Lord's Grace</h1>
+        <p>Welcome to Lord's Grace — a peaceful space to reflect and find inner strength. May these images and words bring calm, courage and blessings to your day.</p>
+        <button class="btn" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">View Gallery</button>
+      </div>
+
+      <div class="hero-right">
+        <!-- Use image1 as hero preview; change name if you want a different hero -->
+        <img src="image1.jpg" alt="Lord's Grace">
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">About & Quotes</div>
+        <div class="quotes">
+          <div class="quote">“The only way out is through.” <small>— Truth for every challenge</small></div>
+          <div class="quote">“The universe is not outside of you. Look inside yourself; everything that you want, you already are.” <small>— Inner wisdom</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-title">Gallery — Grid</div>
+
+        <div class="gallery-grid" id="grid">
+          <!-- Make sure these files exist in same folder -->
+          <img src="image1.jpg" alt="img1" data-index="0">
+          <img src="image2.jpg" alt="img2" data-index="1">
+          <img src="image3.jpg" alt="img3" data-index="2">
+          <img src="image4.jpg" alt="img4" data-index="3">
+          <img src="image5.jpg" alt="img5" data-index="4">
+          <img src="image6.jpg" alt="img6" data-index="5">
+          <img src="image7.jpg" alt="img7" data-index="6">
+          <!-- optional -->
+          <img src="image8.jpg" alt="img8" data-index="7" onerror="this.style.display='none'">
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="section-title">Gallery — Slider</div>
+        <div class="slider" aria-label="Image slider">
+          <button class="nav-btn prev" onclick="prevSlide()">‹</button>
+          <div class="slides" id="slides">
+            <div class="slide"><img src="image1.jpg" alt=""></div>
+            <div class="slide"><img src="image2.jpg" alt=""></div>
+            <div class="slide"><img src="image3.jpg" alt=""></div>
+            <div class="slide"><img src="image4.jpg" alt=""></div>
+            <div class="slide"><img src="image5.jpg" alt=""></div>
+            <div class="slide"><img src="image6.jpg" alt=""></div>
+            <div class="slide"><img src="image7.jpg" alt=""></div>
+            <div class="slide"><img src="image8.jpg" alt="" onerror="this.style.display='none'"></div>
+          </div>
+          <button class="nav-btn next" onclick="nextSlide()">›</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">Contact</div>
+        <div class="contact-box">
+          <div class="contact-left">
+            <h3>Connect on Instagram</h3>
+            <p>Follow us for updates and blessings.</p>
+            <a class="insta" href="https://www.instagram.com/premtiwari_27?igsh=MWtlaDRvanRwNDV5" target="_blank" rel="noopener noreferrer">
+              📸 @premtiwari_27
+            </a>
+          </div>
+          <div style="flex:0 0 260px;">
+            <div style="background:var(--white); padding:12px; border-radius:12px; box-shadow: 0 8px 20px rgba(0,0,0,0.06);">
+              <strong>Lord's Grace</strong>
+              <p style="margin:8px 0 0 0; color:#666; font-size:14px;">A place for calm, reflection and devotion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Lord's Grace — Made with ❤️
+  </footer>
+
+  <!-- Modal for image preview -->
+  <div class="modal" id="modal" onclick="closeModal(event)">
+    <button class="close-modal" onclick="closeModal(event)">✕</button>
+    <img id="modalImg" src="" alt="preview">
+  </div>
+
+  <script>
+    // copy the year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Slider logic
+    const slidesEl = document.getElementById('slides');
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    function updateSlider(){
+      slidesEl.style.transform = 'translateX(-' + (current * 100) + '%)';
+    }
+    function nextSlide(){ current = (current + 1) % slides.length; updateSlider(); }
+    function prevSlide(){ current = (current - 1 + slides.length) % slides.length; updateSlider(); }
+
+    // Auto-advance slider every 5 seconds
+    let sliderInterval = setInterval(nextSlide, 5000);
+
+    // Pause on hover
+    const sliderWrap = document.querySelector('.slider');
+    sliderWrap.addEventListener('mouseover', ()=> clearInterval(sliderInterval));
+    sliderWrap.addEventListener('mouseleave', ()=> sliderInterval = setInterval(nextSlide, 5000));
+
+    // Grid click to open modal (re-uses same images)
+    const gridImgs = document.querySelectorAll('.gallery-grid img');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+
+    gridImgs.forEach(img => {
+      img.addEventListener('click', (e) => {
+        modalImg.src = e.target.src;
+        modal.style.display = 'flex';
+      });
+    });
+
+    function closeModal(e){
+      // prevent closing when clicking image itself
+      if (e.target === modal || e.target.classList.contains('close-modal')) {
+        modal.style.display = 'none';
+        modalImg.src = '';
+      }
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        const href = a.getAttribute('href');
+        document.querySelector(href).scrollIntoView({behavior:'smooth'});
+      });
+    });
+
+    // Allow arrow keys for slider when modal not open
+    document.addEventListener('keydown', (e)=>{
+      const isModalOpen = modal.style.display === 'flex';
+      if (!isModalOpen) {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      } else {
+        if (e.key === 'Escape') modal.style.display = 'none';
+      }
+    });
+
+    // Make grid image open slide at the same index (optional)
+    gridImgs.forEach((g, idx) => {
+      g.addEventListener('dblclick', ()=> {
+        current = idx % slides.length;
+        updateSlider();
+        window.scrollTo({ top: document.querySelector('.slider').offsetTop - 30, behavior: 'smooth' });
+      });
+    });
+
+  </script>
+
+</body>
+</html>
